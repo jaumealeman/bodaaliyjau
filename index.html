@@ -963,7 +963,7 @@
     </div>
   </template>
   <script>
-    const RSVP_API_URL = window.BODA_RSVP_API_URL || '';
+    const RSVP_API_URL = '/api/rsvp';
     const stage = document.getElementById('stage');
     let mountId = 0;
     let pointerInitiatedFocus = false;
@@ -1023,11 +1023,6 @@
           const data = Object.fromEntries(new FormData(form).entries());
           const name = data.names.trim();
 
-          if (!RSVP_API_URL) {
-            note.textContent = 'Estamos terminando de configurar el formulario. Pronto podrás confirmar aquí.';
-            return;
-          }
-
           submit.disabled = true;
           submit.textContent = 'Enviando…';
           note.textContent = '';
@@ -1042,6 +1037,7 @@
               const result = await response.json().catch(() => ({}));
               if (!response.ok) throw new Error(result.error || 'No se pudo enviar la respuesta.');
               form.reset();
+              form.querySelectorAll('input[type="radio"]').forEach(input => input.dispatchEvent(new Event('change', { bubbles: true })));
               note.textContent = `¡Gracias, ${name}! Hemos recibido tu respuesta.`;
               note.classList.add('form-success');
             })
