@@ -1,6 +1,0 @@
-name = "boda-rsvp"
-main = "src/index.js"
-compatibility_date = "2026-11-28"
-
-[vars]
-AIRTABLE_TABLE = "Respuestas"
