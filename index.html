@@ -1104,7 +1104,7 @@
         if (anchorFrame) stop();
 
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const current = scrolling ? destination : window.scrollY;
+        const current = frame ? destination : window.scrollY;
         const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE
           ? 16
           : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
