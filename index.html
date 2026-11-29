@@ -22,6 +22,13 @@
       font-weight: 100;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'GT Alpina Condensed';
+      src: url('assets/fonts/GT-Alpina-Condensed-Light.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
     :root {
       --font-display:'GT Alpina Condensed',Georgia,serif;
       --font-text:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',sans-serif;
@@ -907,9 +914,10 @@
       font-size:14px;
       text-align:center;
     }
-    .editorial footer > span:first-child { font-family:'GT Alpina Condensed',Georgia,serif; font-size:24px; font-weight:300; font-synthesis:weight; letter-spacing:-.04em; }
+    .editorial footer > span:first-child { font:300 16px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:0; }
     .editorial .footer-flower { width:14px; height:24px; object-fit:contain; }
-    .editorial .footer-wordmark { font:100 24px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.04em; }
+    .editorial .footer-wordmark { font:300 16px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:0; }
+    .editorial .footer-wordmark i { font-weight:300; }
     @media(max-width:760px) {
       .editorial .hero { height:min(720px,100svh); min-height:580px; padding:34px 16px 30px; }
       .editorial .intro-emblem { width:52px; height:76px; }
