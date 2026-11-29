@@ -557,11 +557,7 @@
     @keyframes photo-stack-arrive { from { opacity:0; translate:0 16px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
     .editorial .photo-stack .photo-stack-new { animation:photo-stack-arrive 850ms cubic-bezier(.2,.75,.25,1) both; }
     .editorial .photo-stack { cursor:pointer; }
-    .editorial .photo-stack-collapsing img { animation:photo-stack-collapse 180ms cubic-bezier(.4,0,.8,.2) both!important; }
-    .editorial .photo-stack-restarting img:nth-child(1) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) both; }
-    .editorial .photo-stack-restarting img:nth-child(2) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) 120ms both; }
-    .editorial .photo-stack-restarting img:nth-child(3) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) 240ms both; }
-    @keyframes photo-stack-collapse { to { opacity:0; scale:.25; } }
+    .editorial .photo-stack-burst .photo-stack-new { animation-duration:420ms; }
     @media(max-width:760px) {
       .editorial .hero { padding:24px 16px 28px; }
       .editorial .hero h1 { font-size:clamp(40px,11vw,54px); }
@@ -574,7 +570,6 @@
       .editorial.intro-entering .photo-stack img,
       .editorial.intro-entering .intro-scroll,
       .editorial .photo-stack .photo-stack-new,
-      .editorial .photo-stack-restarting img { animation:none; }
     }
 
     .editorial .celebration .section-head { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px; margin-bottom:clamp(38px,6vw,80px); }
@@ -1025,6 +1020,7 @@
       const rotations = [0, 2.65, -4.23];
       let nextPhoto = 0;
       let nextLayer = 4;
+      let burstTimers = [];
 
       const addPhoto = () => {
         if (id !== mountId) return;
@@ -1046,42 +1042,32 @@
         while (stack.children.length > 12) stack.firstElementChild.remove();
       };
 
-      const restart = () => {
+      const triggerBurst = () => {
         clearTimeout(photoLoopTimeout);
         clearInterval(photoLoopInterval);
-
-        const reset = () => {
-          stack.querySelectorAll('.photo-stack-new').forEach(image => image.remove());
-          stack.classList.remove('photo-stack-collapsing');
-          if (!reduceMotion.matches) {
-            stack.classList.remove('photo-stack-restarting');
-            void stack.offsetWidth;
-            stack.classList.add('photo-stack-restarting');
-          }
-          nextPhoto = 0;
-          nextLayer = 4;
-          photoLoopTimeout = window.setTimeout(() => {
-            if (id !== mountId || reduceMotion.matches) return;
+        burstTimers.forEach(clearTimeout);
+        stack.classList.add('photo-stack-burst');
+        [0, 1, 2].forEach(index => {
+          burstTimers.push(window.setTimeout(() => {
+            if (id !== mountId) return;
             addPhoto();
-            photoLoopInterval = window.setInterval(addPhoto, 2000);
-          }, 4660);
-        };
-
-        if (reduceMotion.matches) {
-          reset();
-          return;
-        }
-
-        stack.classList.remove('photo-stack-restarting');
-        stack.classList.add('photo-stack-collapsing');
-        window.setTimeout(reset, 180);
+            if (index === 2) {
+              window.setTimeout(() => stack.classList.remove('photo-stack-burst'), 420);
+              photoLoopTimeout = window.setTimeout(() => {
+                if (id !== mountId || reduceMotion.matches) return;
+                addPhoto();
+                photoLoopInterval = window.setInterval(addPhoto, 2000);
+              }, 2000);
+            }
+          }, index * 520));
+        });
       };
 
-      stack.addEventListener('click', restart);
+      stack.addEventListener('click', triggerBurst);
       stack.addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
-        restart();
+        triggerBurst();
       });
 
       photoLoopTimeout = window.setTimeout(() => {
