@@ -556,6 +556,12 @@
     @keyframes photo-arrive { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
     @keyframes photo-stack-arrive { from { opacity:0; translate:0 16px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
     .editorial .photo-stack .photo-stack-new { animation:photo-stack-arrive 850ms cubic-bezier(.2,.75,.25,1) both; }
+    .editorial .photo-stack { cursor:pointer; }
+    .editorial .photo-stack-collapsing img { animation:photo-stack-collapse 180ms cubic-bezier(.4,0,.8,.2) both!important; }
+    .editorial .photo-stack-restarting img:nth-child(1) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) both; }
+    .editorial .photo-stack-restarting img:nth-child(2) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) 120ms both; }
+    .editorial .photo-stack-restarting img:nth-child(3) { animation:photo-stack-arrive 420ms cubic-bezier(.32,.72,0,1) 240ms both; }
+    @keyframes photo-stack-collapse { to { opacity:0; scale:.25; } }
     @media(max-width:760px) {
       .editorial .hero { padding:24px 16px 28px; }
       .editorial .hero h1 { font-size:clamp(40px,11vw,54px); }
@@ -567,7 +573,8 @@
       .editorial.intro-entering .hero h1,
       .editorial.intro-entering .photo-stack img,
       .editorial.intro-entering .intro-scroll,
-      .editorial .photo-stack .photo-stack-new { animation:none; }
+      .editorial .photo-stack .photo-stack-new,
+      .editorial .photo-stack-restarting img { animation:none; }
     }
 
     .editorial .celebration .section-head { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px; margin-bottom:clamp(38px,6vw,80px); }
@@ -961,7 +968,7 @@
   <main id="stage" aria-live="off"></main>
   <template id="page-editorial">
     <div class="page editorial">
-      <section class="hero section" id="inicio" aria-labelledby="couple-name"><div class="hero-copy"><p class="eyebrow">Nos casamos · Elche</p><h1 id="couple-name">Alicia <span><span class="conjunction">y</span> Jaume</span></h1><p class="hero-meta">Sábado, 24 de abril de 2027 <span>·</span> 12:30</p><a class="button-link" href="#celebracion">Descubrir el día ↓</a></div><img class="intro-emblem" src="assets/entrada/emblem.svg" alt=""><div class="photo-stack" aria-label="Fotografías de Alicia y Jaume"><img src="assets/entrada/figma-imgFrame53.jpeg" alt="Alicia y Jaume juntos en el bosque"><img src="assets/entrada/figma-imgFrame54.jpeg" alt="Alicia y Jaume de viaje"><img src="assets/entrada/figma-imgFrame55.jpeg" alt="Alicia y Jaume en la montaña"></div><a class="intro-scroll" href="#intro">Sigue bajando</a></section>
+      <section class="hero section" id="inicio" aria-labelledby="couple-name"><div class="hero-copy"><p class="eyebrow">Nos casamos · Elche</p><h1 id="couple-name">Alicia <span><span class="conjunction">y</span> Jaume</span></h1><p class="hero-meta">Sábado, 24 de abril de 2027 <span>·</span> 12:30</p><a class="button-link" href="#celebracion">Descubrir el día ↓</a></div><img class="intro-emblem" src="assets/entrada/emblem.svg" alt=""><div class="photo-stack" role="button" tabindex="0" aria-label="Recoger y volver a mostrar las fotografías"><img src="assets/entrada/figma-imgFrame53.jpeg" alt="Alicia y Jaume juntos en el bosque"><img src="assets/entrada/figma-imgFrame54.jpeg" alt="Alicia y Jaume de viaje"><img src="assets/entrada/figma-imgFrame55.jpeg" alt="Alicia y Jaume en la montaña"></div><a class="intro-scroll" href="#intro">Sigue bajando</a></section>
       <section class="intro section" id="intro"><img class="ornament" src="assets/entrada/figma-imgOrnamento.svg" alt=""><h2>Un día para compartir</h2><div class="intro-copy"><p>Nunca nos hemos imaginado un día lleno de protocolos, tiempos marcados o de hacer las cosas porque siempre se han hecho así. Lo que sí nos hemos imaginado muchas veces es reunir a toda nuestra gente, brindar juntos, reírnos mucho y que todos forméis parte de un día que sea una gran celebración de todo lo que compartimos.</p><p>Por eso hemos decidido hacerlo a nuestra manera: sin ceremonia, sin demasiadas formalidades y sin un guión que seguir. Lo que más ilusión nos hace es celebrar que estamos aquí, rodeados de las personas que queremos.</p><p><em>Y eso, para nosotros, ya es todo.</em></p></div><img class="ornament" src="assets/entrada/figma-imgOrnamento1.svg" alt=""></section>
       <section class="planning section" aria-labelledby="planning-title"><h2 id="planning-title">Planning</h2><div class="planning-placeholder" aria-hidden="true"></div></section>
       <section class="celebration section" id="celebracion"><div class="venue-grid"><div class="photo-placeholder"><img class="venue-photo" src="assets/entrada/figma-imgFrame56.png" alt="Mesas preparadas entre los árboles de La Roscana" loading="lazy" decoding="async"></div><div class="venue-copy"><h2>La Roscana, Elche.</h2><div class="details"><div class="detail"><strong>Dirección</strong><span><a href="https://maps.google.com/?q=Carrer+Rosales%2C+03296+Matola%2C+Elche">Carrer Rosales, s/n (o 27), 03296 Matola, Elche</a></span></div><div class="detail"><strong>Autobús de ida</strong><span>12:00 en el MAHE, Elche</span></div><div class="detail"><strong>Comienzo</strong><span>12:30</span></div><div class="detail"><strong>Autobús de vuelta</strong><span>00:30 hacia Elche</span></div></div></div></div></section>
@@ -1038,6 +1045,44 @@
 
         while (stack.children.length > 12) stack.firstElementChild.remove();
       };
+
+      const restart = () => {
+        clearTimeout(photoLoopTimeout);
+        clearInterval(photoLoopInterval);
+
+        const reset = () => {
+          stack.querySelectorAll('.photo-stack-new').forEach(image => image.remove());
+          stack.classList.remove('photo-stack-collapsing');
+          if (!reduceMotion.matches) {
+            stack.classList.remove('photo-stack-restarting');
+            void stack.offsetWidth;
+            stack.classList.add('photo-stack-restarting');
+          }
+          nextPhoto = 0;
+          nextLayer = 4;
+          photoLoopTimeout = window.setTimeout(() => {
+            if (id !== mountId || reduceMotion.matches) return;
+            addPhoto();
+            photoLoopInterval = window.setInterval(addPhoto, 2000);
+          }, 4660);
+        };
+
+        if (reduceMotion.matches) {
+          reset();
+          return;
+        }
+
+        stack.classList.remove('photo-stack-restarting');
+        stack.classList.add('photo-stack-collapsing');
+        window.setTimeout(reset, 180);
+      };
+
+      stack.addEventListener('click', restart);
+      stack.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        restart();
+      });
 
       photoLoopTimeout = window.setTimeout(() => {
         if (id !== mountId || reduceMotion.matches) return;
