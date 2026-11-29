@@ -554,6 +554,8 @@
     @keyframes intro-settle { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
     @keyframes intro-rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
     @keyframes photo-arrive { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
+    @keyframes photo-stack-arrive { from { opacity:0; translate:0 16px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
+    .editorial .photo-stack .photo-stack-new { animation:photo-stack-arrive 850ms cubic-bezier(.2,.75,.25,1) both; }
     @media(max-width:760px) {
       .editorial .hero { padding:24px 16px 28px; }
       .editorial .hero h1 { font-size:clamp(40px,11vw,54px); }
@@ -564,7 +566,8 @@
       .editorial.intro-entering .intro-emblem,
       .editorial.intro-entering .hero h1,
       .editorial.intro-entering .photo-stack img,
-      .editorial.intro-entering .intro-scroll { animation:none; }
+      .editorial.intro-entering .intro-scroll,
+      .editorial .photo-stack .photo-stack-new { animation:none; }
     }
 
     .editorial .celebration .section-head { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px; margin-bottom:clamp(38px,6vw,80px); }
@@ -971,6 +974,8 @@
     const RSVP_API_URL = '/api/rsvp';
     const stage = document.getElementById('stage');
     let mountId = 0;
+    let photoLoopTimeout = 0;
+    let photoLoopInterval = 0;
     let pointerInitiatedFocus = false;
 
     document.addEventListener('pointerdown', event => {
@@ -991,14 +996,54 @@
 
     function mount() {
       const id = ++mountId;
+      clearTimeout(photoLoopTimeout);
+      clearInterval(photoLoopInterval);
       stage.replaceChildren();
       requestAnimationFrame(() => {
         if (id !== mountId) return;
         const page = document.getElementById('page-editorial').content.cloneNode(true);
         page.querySelector('.page').classList.add('intro-entering');
         stage.append(page);
+        startPhotoLoop(id);
         wireForms();
       });
+    }
+
+    function startPhotoLoop(id) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduceMotion.matches) return;
+
+      const stack = stage.querySelector('.photo-stack');
+      const sourcePhotos = [...stack.querySelectorAll('img')].map(image => ({ src:image.src, alt:image.alt }));
+      const rotations = [0, 2.65, -4.23];
+      let nextPhoto = 0;
+      let nextLayer = 4;
+
+      const addPhoto = () => {
+        if (id !== mountId) return;
+        if (reduceMotion.matches) {
+          clearInterval(photoLoopInterval);
+          return;
+        }
+        const photo = sourcePhotos[nextPhoto % sourcePhotos.length];
+        const image = document.createElement('img');
+        image.src = photo.src;
+        image.alt = '';
+        image.setAttribute('aria-hidden','true');
+        image.style.zIndex = String(nextLayer++);
+        image.style.transform = `translate(-50%, -50%) rotate(${rotations[nextPhoto % rotations.length]}deg)`;
+        image.className = 'photo-stack-new';
+        stack.append(image);
+        nextPhoto++;
+
+        while (stack.children.length > 12) stack.firstElementChild.remove();
+      };
+
+      photoLoopTimeout = window.setTimeout(() => {
+        if (id !== mountId || reduceMotion.matches) return;
+        addPhoto();
+        photoLoopInterval = window.setInterval(addPhoto, 2000);
+      }, 4660);
     }
 
     function wireForms() {
