@@ -795,7 +795,8 @@
     .editorial .intro-copy p { margin:0; }
     .editorial .intro-copy p + p { margin-top:24px; }
     .editorial .intro-copy p:last-child { width:max-content; max-width:100%; margin-inline:auto; text-align:center; }
-    .editorial .intro-copy em { font:italic 100 28px/1.2 'GT Alpina Condensed',Georgia,serif; }
+    .editorial .intro-copy p:last-child { font-size:20px; }
+    .editorial .intro-copy em { font:italic 100 20px/1.2 'GT Alpina Condensed',Georgia,serif; }
     .editorial .intro .ornament:last-child { transform:rotate(180deg); }
     .editorial .planning {
       display:flex;
@@ -850,6 +851,7 @@
       color:#164a9c;
     }
     .editorial .detail + .detail { padding-top:24px; border-top:0; }
+    .editorial .details > .detail:first-child { border-top:0; }
     .editorial .detail strong { color:inherit; font:400 20px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif; letter-spacing:0; text-transform:none; }
     .editorial .detail span { max-width:none; color:inherit; font:400 20px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif; }
     .editorial .rsvp {
@@ -861,7 +863,7 @@
       background:#fff!important;
       color:#164a9c;
     }
-    .editorial .rsvp > div:first-child { position:static; display:flex; width:100%; max-width:none; align-items:center; justify-content:center; padding-top:0; text-align:center; }
+    .editorial .rsvp > div:first-child { position:sticky; top:36px; align-self:start; display:flex; width:100%; max-width:none; align-items:center; justify-content:center; padding-top:0; text-align:center; }
     .editorial .rsvp h2 { margin:0; color:#164a9c; font:100 80px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.06em; }
     .editorial .rsvp form { width:min(100%,520px); gap:28px; }
     .editorial .rsvp .field:not(.fieldset) { gap:12px; }
@@ -905,6 +907,7 @@
       font-size:14px;
       text-align:center;
     }
+    .editorial footer > span:first-child { font-family:'GT Alpina Condensed',Georgia,serif; font-size:20px; }
     .editorial .footer-flower { width:14px; height:24px; object-fit:contain; }
     .editorial .footer-wordmark { font:100 24px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.04em; }
     @media(max-width:760px) {
@@ -929,7 +932,7 @@
       .editorial .detail + .detail { padding-top:18px; }
       .editorial .detail strong,.editorial .detail span { font-size:16px; }
       .editorial .rsvp { grid-template-columns:1fr; gap:36px; padding:76px 22px; }
-      .editorial .rsvp > div:first-child { text-align:left; }
+      .editorial .rsvp > div:first-child { position:static; text-align:left; }
       .editorial .rsvp h2 { font-size:clamp(52px,13vw,68px); }
       .editorial .rsvp form { width:100%; gap:24px; }
       .editorial .rsvp .field label,.editorial .rsvp .field legend,.editorial .rsvp .choice { font-size:16px; }
