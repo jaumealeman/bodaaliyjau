@@ -557,7 +557,7 @@
     @keyframes photo-stack-arrive { from { opacity:0; translate:0 16px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
     .editorial .photo-stack .photo-stack-new { animation:photo-stack-arrive 850ms cubic-bezier(.2,.75,.25,1) both; }
     .editorial .photo-stack { cursor:pointer; }
-    .editorial .photo-stack-burst .photo-stack-new { animation-duration:420ms; }
+    .editorial .photo-stack-burst .photo-stack-new { animation-duration:280ms; }
     @media(max-width:760px) {
       .editorial .hero { padding:24px 16px 28px; }
       .editorial .hero h1 { font-size:clamp(40px,11vw,54px); }
@@ -1052,14 +1052,14 @@
             if (id !== mountId) return;
             addPhoto();
             if (index === 2) {
-              window.setTimeout(() => stack.classList.remove('photo-stack-burst'), 420);
+              window.setTimeout(() => stack.classList.remove('photo-stack-burst'), 280);
               photoLoopTimeout = window.setTimeout(() => {
                 if (id !== mountId || reduceMotion.matches) return;
                 addPhoto();
                 photoLoopInterval = window.setInterval(addPhoto, 2000);
               }, 2000);
             }
-          }, index * 520));
+          }, index * 320));
         });
       };
 
