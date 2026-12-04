@@ -22,6 +22,13 @@
       font-weight: 100;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'GT Alpina Condensed';
+      src: url('assets/fonts/GT-Alpina-Condensed-Light.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
     :root {
       --font-display:'GT Alpina Condensed',Georgia,serif;
       --font-text:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',sans-serif;
@@ -547,6 +554,10 @@
     @keyframes intro-settle { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
     @keyframes intro-rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
     @keyframes photo-arrive { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
+    @keyframes photo-stack-arrive { from { opacity:0; translate:0 16px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
+    .editorial .photo-stack .photo-stack-new { animation:photo-stack-arrive 850ms cubic-bezier(.2,.75,.25,1) both; }
+    .editorial .photo-stack { cursor:pointer; }
+    .editorial .photo-stack-burst .photo-stack-new { animation-duration:280ms; }
     @media(max-width:760px) {
       .editorial .hero { padding:24px 16px 28px; }
       .editorial .hero h1 { font-size:clamp(40px,11vw,54px); }
@@ -557,7 +568,11 @@
       .editorial.intro-entering .intro-emblem,
       .editorial.intro-entering .hero h1,
       .editorial.intro-entering .photo-stack img,
-      .editorial.intro-entering .intro-scroll { animation:none; }
+      .editorial.intro-entering .intro-scroll,
+      .editorial .photo-stack .photo-stack-new {
+        animation:none!important;
+        opacity:1!important;
+      }
     }
 
     .editorial .celebration .section-head { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:32px; margin-bottom:clamp(38px,6vw,80px); }
@@ -760,11 +775,6 @@
     .editorial .photo-stack img:nth-child(2) { z-index:2; transform:translate(-50%,-50%) rotate(-2.65deg); }
     .editorial .photo-stack img:nth-child(3) { z-index:3; object-position:center bottom; transform:translate(-50%,-50%) rotate(4.23deg); }
     .editorial .intro-scroll { display:none; }
-    .editorial.intro-entering .intro-emblem,.editorial.intro-entering .hero h1,
-    .editorial.intro-entering .photo-stack img,.editorial.intro-entering .intro-scroll {
-      animation:none!important;
-      opacity:1!important;
-    }
     .editorial .intro {
       display:flex;
       width:100%;
@@ -800,7 +810,8 @@
     .editorial .intro-copy p { margin:0; }
     .editorial .intro-copy p + p { margin-top:24px; }
     .editorial .intro-copy p:last-child { width:max-content; max-width:100%; margin-inline:auto; text-align:center; }
-    .editorial .intro-copy em { font:italic 100 28px/1.2 'GT Alpina Condensed',Georgia,serif; }
+    .editorial .intro-copy p:last-child { font-size:20px; }
+    .editorial .intro-copy em { font:italic 100 20px/1.2 'GT Alpina Condensed',Georgia,serif; }
     .editorial .intro .ornament:last-child { transform:rotate(180deg); }
     .editorial .planning {
       display:flex;
@@ -855,6 +866,7 @@
       color:#164a9c;
     }
     .editorial .detail + .detail { padding-top:24px; border-top:0; }
+    .editorial .details > .detail:first-child { border-top:0; }
     .editorial .detail strong { color:inherit; font:400 20px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif; letter-spacing:0; text-transform:none; }
     .editorial .detail span { max-width:none; color:inherit; font:400 20px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif; }
     .editorial .rsvp {
@@ -866,7 +878,7 @@
       background:#fff!important;
       color:#164a9c;
     }
-    .editorial .rsvp > div:first-child { position:static; display:flex; width:100%; max-width:none; align-items:center; justify-content:center; padding-top:0; text-align:center; }
+    .editorial .rsvp > div:first-child { position:sticky; top:36px; align-self:start; display:flex; width:100%; max-width:none; align-items:center; justify-content:center; padding-top:0; text-align:center; }
     .editorial .rsvp h2 { margin:0; color:#164a9c; font:100 80px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.06em; }
     .editorial .rsvp form { width:min(100%,520px); gap:28px; }
     .editorial .rsvp .field:not(.fieldset) { gap:12px; }
@@ -910,8 +922,10 @@
       font-size:14px;
       text-align:center;
     }
+    .editorial footer > span:first-child { font:300 16px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:0; }
     .editorial .footer-flower { width:14px; height:24px; object-fit:contain; }
-    .editorial .footer-wordmark { font:100 24px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.04em; }
+    .editorial .footer-wordmark { font:300 16px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:0; }
+    .editorial .footer-wordmark i { font-weight:300; }
     @media(max-width:760px) {
       .editorial .hero { height:min(720px,100svh); min-height:580px; padding:34px 16px 30px; }
       .editorial .intro-emblem { width:52px; height:76px; }
@@ -934,7 +948,7 @@
       .editorial .detail + .detail { padding-top:18px; }
       .editorial .detail strong,.editorial .detail span { font-size:16px; }
       .editorial .rsvp { grid-template-columns:1fr; gap:36px; padding:76px 22px; }
-      .editorial .rsvp > div:first-child { text-align:left; }
+      .editorial .rsvp > div:first-child { position:static; text-align:left; }
       .editorial .rsvp h2 { font-size:clamp(52px,13vw,68px); }
       .editorial .rsvp form { width:100%; gap:24px; }
       .editorial .rsvp .field label,.editorial .rsvp .field legend,.editorial .rsvp .choice { font-size:16px; }
@@ -952,19 +966,21 @@
   <main id="stage" aria-live="off"></main>
   <template id="page-editorial">
     <div class="page editorial">
-      <section class="hero section" id="inicio" aria-labelledby="couple-name"><div class="hero-copy"><p class="eyebrow">Nos casamos · Elche</p><h1 id="couple-name">Alicia <span><span class="conjunction">y</span> Jaume</span></h1><p class="hero-meta">Sábado, 24 de abril de 2027 <span>·</span> 12:30</p><a class="button-link" href="#celebracion">Descubrir el día ↓</a></div><img class="intro-emblem" src="assets/entrada/emblem.svg" alt=""><div class="photo-stack" aria-label="Fotografías de Alicia y Jaume"><img src="assets/entrada/figma-imgFrame53.jpeg" alt="Alicia y Jaume juntos en el bosque"><img src="assets/entrada/figma-imgFrame54.jpeg" alt="Alicia y Jaume de viaje"><img src="assets/entrada/figma-imgFrame55.jpeg" alt="Alicia y Jaume en la montaña"></div><a class="intro-scroll" href="#intro">Sigue bajando</a></section>
+      <section class="hero section" id="inicio" aria-labelledby="couple-name"><div class="hero-copy"><p class="eyebrow">Nos casamos · Elche</p><h1 id="couple-name">Alicia <span><span class="conjunction">y</span> Jaume</span></h1><p class="hero-meta">Sábado, 24 de abril de 2027 <span>·</span> 12:30</p><a class="button-link" href="#celebracion">Descubrir el día ↓</a></div><img class="intro-emblem" src="assets/entrada/emblem.svg" alt=""><div class="photo-stack" role="button" tabindex="0" aria-label="Mostrar tres fotos más rápido"><img src="assets/entrada/figma-imgFrame53.jpeg" alt="Alicia y Jaume juntos en el bosque"><img src="assets/entrada/figma-imgFrame54.jpeg" alt="Alicia y Jaume de viaje"><img src="assets/entrada/figma-imgFrame55.jpeg" alt="Alicia y Jaume en la montaña"></div><a class="intro-scroll" href="#intro">Sigue bajando</a></section>
       <section class="intro section" id="intro"><img class="ornament" src="assets/entrada/figma-imgOrnamento.svg" alt=""><h2>Un día para compartir</h2><div class="intro-copy"><p>Nunca nos hemos imaginado un día lleno de protocolos, tiempos marcados o de hacer las cosas porque siempre se han hecho así. Lo que sí nos hemos imaginado muchas veces es reunir a toda nuestra gente, brindar juntos, reírnos mucho y que todos forméis parte de un día que sea una gran celebración de todo lo que compartimos.</p><p>Por eso hemos decidido hacerlo a nuestra manera: sin ceremonia, sin demasiadas formalidades y sin un guión que seguir. Lo que más ilusión nos hace es celebrar que estamos aquí, rodeados de las personas que queremos.</p><p><em>Y eso, para nosotros, ya es todo.</em></p></div><img class="ornament" src="assets/entrada/figma-imgOrnamento1.svg" alt=""></section>
       <section class="planning section" aria-labelledby="planning-title"><h2 id="planning-title">Planning</h2><div class="planning-placeholder" aria-hidden="true"></div></section>
-      <section class="celebration section" id="celebracion"><div class="venue-grid"><div class="photo-placeholder"><img class="venue-photo" src="assets/entrada/figma-imgFrame56.png" alt="Mesas preparadas entre los árboles de La Roscana" loading="lazy" decoding="async"></div><div class="venue-copy"><h2>La Roscana, Elche.</h2><div class="details"><div class="detail"><strong>Dirección</strong><span><a href="https://maps.google.com/?q=Carrer+Rosales%2C+03296+Matola%2C+Elche">Carrer Rosales, s/n (o 27), 03296 Matola, Elche</a></span></div><div class="detail"><strong>Autobús de ida</strong><span>12:00 AM en el MAHE, Elche</span></div><div class="detail"><strong>Comienzo</strong><span>12:30 AM</span></div><div class="detail"><strong>Autobús de vuelta</strong><span>00:30 hacia Elche</span></div></div></div></div></section>
+      <section class="celebration section" id="celebracion"><div class="venue-grid"><div class="photo-placeholder"><img class="venue-photo" src="assets/entrada/figma-imgFrame56.png" alt="Mesas preparadas entre los árboles de La Roscana" loading="lazy" decoding="async"></div><div class="venue-copy"><h2>La Roscana, Elche.</h2><div class="details"><div class="detail"><strong>Dirección</strong><span><a href="https://maps.google.com/?q=Carrer+Rosales%2C+03296+Matola%2C+Elche">Carrer Rosales, s/n (o 27), 03296 Matola, Elche</a></span></div><div class="detail"><strong>Autobús de ida</strong><span>12:00 en el MAHE, Elche</span></div><div class="detail"><strong>Comienzo</strong><span>12:30</span></div><div class="detail"><strong>Autobús de vuelta</strong><span>00:30 hacia Elche</span></div></div></div></div></section>
       <section class="rsvp section" id="respuesta"><div><h2>¿Nos acompañas?</h2></div><form class="form-grid rsvp-form"><div class="field"><label for="e-names">Nombre</label><input id="e-names" name="names" autocomplete="name" placeholder="Nombre de la persona" required></div><fieldset class="field fieldset"><legend>¿Vienes con acompañante?</legend><div class="choice-row"><label class="choice"><input type="radio" name="plus_one" value="no" checked> No</label><label class="choice"><input type="radio" name="plus_one" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Vienes con niños?</legend><div class="choice-row"><label class="choice"><input type="radio" name="children" value="no" checked> No</label><label class="choice"><input type="radio" name="children" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Utilizarás el bus para ir?</legend><div class="choice-row"><label class="choice"><input type="radio" name="bus" value="no" checked> No</label><label class="choice"><input type="radio" name="bus" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Qué menú quieres?</legend><div class="choice-row"><label class="choice"><input type="radio" name="menu" value="convencional" checked> Convencional</label><label class="choice"><input type="radio" name="menu" value="vegano"> Vegano</label></div></fieldset><div class="field"><label for="e-allergies">¿Alguna intolerancia?</label><textarea id="e-allergies" name="allergies" placeholder="Para ti o la gente que te acompaña"></textarea></div><button class="button-link" type="submit">Enviar</button><p class="form-note" aria-live="polite"></p></form></section>
       <section class="useful section" id="util"><div><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Cómo llego a La Roscana?</summary><p>Las indicaciones exactas se añadirán próximamente.</p></details><details><summary>¿Dónde puedo alojarme?</summary><p>Añadiremos recomendaciones de alojamiento si las tenemos disponibles.</p></details><details><summary>¿Hasta cuándo puedo confirmar?</summary><p>La fecha propuesta es el 15 de marzo de 2027; está pendiente de confirmar.</p></details><details><summary>¿Y el regalo?</summary><p>Lo que más nos apetece es compartir el día con vosotros.</p></details></div></div></section>
-      <footer><span>24.04.27</span><img class="footer-flower" src="assets/entrada/figma-footer-flower.svg" alt=""><span class="footer-wordmark">Alicia <i>y</i> Jaume</span></footer>
+      <footer><span>24.04.27</span><img class="footer-flower" src="assets/entrada/figma-footer-flower.svg" alt=""><span class="footer-wordmark">Ali <i>y</i> Jau</span></footer>
     </div>
   </template>
   <script>
     const RSVP_API_URL = '/api/rsvp';
     const stage = document.getElementById('stage');
     let mountId = 0;
+    let photoLoopTimeout = 0;
+    let photoLoopInterval = 0;
     let pointerInitiatedFocus = false;
 
     document.addEventListener('pointerdown', event => {
@@ -985,14 +1001,83 @@
 
     function mount() {
       const id = ++mountId;
+      clearTimeout(photoLoopTimeout);
+      clearInterval(photoLoopInterval);
       stage.replaceChildren();
       requestAnimationFrame(() => {
         if (id !== mountId) return;
         const page = document.getElementById('page-editorial').content.cloneNode(true);
         page.querySelector('.page').classList.add('intro-entering');
         stage.append(page);
+        startPhotoLoop(id);
         wireForms();
       });
+    }
+
+    function startPhotoLoop(id) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduceMotion.matches) return;
+
+      const stack = stage.querySelector('.photo-stack');
+      const sourcePhotos = [...stack.querySelectorAll('img')].map(image => ({ src:image.src, alt:image.alt }));
+      const rotations = [0, 2.65, -4.23];
+      let nextPhoto = 0;
+      let nextLayer = 4;
+      let burstTimers = [];
+
+      const addPhoto = () => {
+        if (id !== mountId) return;
+        if (reduceMotion.matches) {
+          clearInterval(photoLoopInterval);
+          return;
+        }
+        const photo = sourcePhotos[nextPhoto % sourcePhotos.length];
+        const image = document.createElement('img');
+        image.src = photo.src;
+        image.alt = '';
+        image.setAttribute('aria-hidden','true');
+        image.style.zIndex = String(nextLayer++);
+        image.style.transform = `translate(-50%, -50%) rotate(${rotations[nextPhoto % rotations.length]}deg)`;
+        image.className = 'photo-stack-new';
+        stack.append(image);
+        nextPhoto++;
+
+        while (stack.children.length > 12) stack.firstElementChild.remove();
+      };
+
+      const triggerBurst = () => {
+        clearTimeout(photoLoopTimeout);
+        clearInterval(photoLoopInterval);
+        burstTimers.forEach(clearTimeout);
+        stack.classList.add('photo-stack-burst');
+        [0, 1, 2].forEach(index => {
+          burstTimers.push(window.setTimeout(() => {
+            if (id !== mountId) return;
+            addPhoto();
+            if (index === 2) {
+              window.setTimeout(() => stack.classList.remove('photo-stack-burst'), 850);
+              photoLoopTimeout = window.setTimeout(() => {
+                if (id !== mountId || reduceMotion.matches) return;
+                addPhoto();
+                photoLoopInterval = window.setInterval(addPhoto, 2000);
+              }, 2000);
+            }
+          }, index * 320));
+        });
+      };
+
+      stack.addEventListener('click', triggerBurst);
+      stack.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        triggerBurst();
+      });
+
+      photoLoopTimeout = window.setTimeout(() => {
+        if (id !== mountId || reduceMotion.matches) return;
+        addPhoto();
+        photoLoopInterval = window.setInterval(addPhoto, 2000);
+      }, 4660);
     }
 
     function wireForms() {
