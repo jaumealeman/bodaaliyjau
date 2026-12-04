@@ -5,3 +5,12 @@
 !.env.example
 .wrangler/
 node_modules/
+assets/entrada/emblem.png
+assets/entrada/photo-01.jpeg
+assets/entrada/photo-02.jpeg
+assets/entrada/photo-03.jpeg
+assets/entrada/photo-04.jpeg
+assets/entrada/photo-05.jpeg
+assets/entrada/photo-06.jpeg
+assets/fonts/GT-Alpina-Condensed-Light.woff2
+assets/roscana.png
