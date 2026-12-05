@@ -611,68 +611,11 @@
       .editorial .venue-grid .photo-placeholder { aspect-ratio:1.3; }
       .editorial .schedule { padding-inline:7vw; }
       .editorial .timeline { grid-template-columns:1fr; }
-      .editorial .timeline > div { grid-template-columns:100px 1fr; align-items:center; gap:14px; min-height:0; padding:18px 0; border-right:0; border-bottom:1px solid var(--rule); }
-      .editorial .timeline > div:last-child { border-bottom:0; }
-      .editorial .rsvp { grid-template-columns:1fr; gap:44px; }
-      .editorial .rsvp > div:first-child { position:static; }
-      .editorial .rsvp h2 { font-size:clamp(58px,14vw,76px); }
-      .editorial .rsvp .conditional-field { margin:0; padding:0; }
-    }
-    /* Editorial pass from browser annotations */
-    .editorial .celebration .section-head { align-items:baseline; }
-    .editorial .celebration .section-head > p.eyebrow {
-      align-self:auto; max-width:none; padding:0 0 .12em; white-space:nowrap;
-      color:color-mix(in oklch,var(--brand) 70%,white)!important;
-      font:14px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
-      letter-spacing:.04em; text-align:right; text-transform:none;
-    }
-    .editorial .schedule {
-      display:grid; grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);
-      gap:36px 8vw; padding:clamp(110px,14vw,190px) 8vw;
-    }
-    .editorial .schedule > div:first-child { max-width:none; margin:0; text-align:left; }
-    .editorial .schedule h2 {
-      max-width:12ch; margin:14px 0 20px;
-      font-size:clamp(48px,5.6vw,72px); line-height:.98;
-    }
-    .editorial .schedule > div:nth-child(2) { display:contents; }
-    .editorial .schedule > div:nth-child(2) > p {
-      grid-column:2; align-self:center; max-width:48ch; margin:0;
-      color:color-mix(in oklch,var(--brand) 78%,white); font-size:16px; line-height:1.6;
-    }
-    .editorial .schedule .timeline {
-      grid-column:1 / -1; width:100%; max-width:1120px; margin:0 auto;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-    }
-    .editorial .rsvp > div:first-child > .eyebrow { display:none; }
-    .editorial .useful {
-      display:grid; grid-template-columns:minmax(0,1fr); align-items:start;
-      max-width:1360px; margin:0; padding:clamp(100px,12vw,170px) 5.6vw;
-    }
-    .editorial .useful > div:first-child { max-width:760px; width:100%; }
-    .editorial .useful h2 { text-align:left; }
-    @media(max-width:760px) {
-      .editorial .celebration .section-head > p.eyebrow { justify-self:start; text-align:left; }
-      .editorial .schedule { grid-template-columns:1fr; gap:22px; padding-inline:7vw; }
-      .editorial .schedule h2 { max-width:18ch; font-size:clamp(44px,11vw,60px); }
-      .editorial .schedule > div:nth-child(2) > p { grid-column:1; margin:0 0 12px; }
-      .editorial .schedule .timeline { grid-column:1; grid-template-columns:1fr; }
-      .editorial .useful { grid-template-columns:1fr; padding-inline:7vw; }
-    }
-    @media(max-width:760px) {
-      .editorial .hero {
-        min-height:100svh; height:auto;
-        padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));
-        grid-template-rows:auto auto minmax(180px,1fr) auto;
-      }
-      .editorial .hero h1 { margin-top:12px; font-size:clamp(40px,11vw,54px); }
-      .editorial .intro-emblem { height:62px; }
-      .editorial .photo-stack { width:min(78vw,270px); height:clamp(175px,27svh,235px); }
-      .editorial .section { scroll-margin-top:16px; }
-      .editorial .intro { gap:18px; padding:76px 7vw; }
-      .editorial .intro h2 { margin-bottom:0; font-size:clamp(42px,11vw,54px); }
-      .editorial .intro p:last-child { margin:0; font-size:18px; line-height:1.5; }
-      .editorial .celebration { padding:76px 7vw 82px; }
+      .editorial .planning-timeline { grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr); width:100%; }
+      .editorial .planning-event { min-height:64px; }
+      .editorial .planning-side-left, .editorial .planning-side-right { gap:4px; }
+      .editorial .planning-event time { padding:6px 2px; font-size:27px; }
+    .editorial .celebration { padding:76px 7vw 82px; }
       .editorial .section-head { grid-template-columns:1fr; gap:8px; margin-bottom:26px; }
       .editorial .section-head h2 { margin:0; font-size:clamp(42px,11vw,54px); line-height:.96; }
       .editorial .section-head > p.eyebrow { justify-self:start; padding:0; font:14px/1.4 var(--font-text); letter-spacing:.04em; text-align:left; }
@@ -828,7 +771,51 @@
       font:100 80px/1 'GT Alpina Condensed',Georgia,serif;
       letter-spacing:-.06em;
     }
-    .editorial .planning-placeholder { width:100px; height:100px; background:#d9d9d9; }
+    .editorial .planning-timeline {
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);
+      width:min(100%,720px);
+      align-items:center;
+      isolation:isolate;
+    }
+    .editorial .planning-timeline::before {
+      content:'';
+      position:absolute;
+      z-index:0;
+      top:50px;
+      bottom:50px;
+      left:50%;
+      width:1px;
+      background:#164a9c;
+    }
+    .editorial .planning-event {
+      position:relative;
+      z-index:1;
+      grid-column:1 / -1;
+      display:grid;
+      grid-template-columns:inherit;
+      align-items:center;
+      min-height:100px;
+      color:#164a9c;
+    }
+    .editorial .planning-side-left,
+    .editorial .planning-side-right { display:flex; align-items:center; gap:8px; min-width:0; }
+    .editorial .planning-side-left { grid-column:1; justify-content:flex-end; text-align:right; }
+    .editorial .planning-side-right { grid-column:3; justify-content:flex-start; text-align:left; }
+    .editorial .planning-decor { display:flex; align-items:center; justify-content:center; gap:2px; flex:none; }
+    .editorial .planning-decor img { display:block; flex:none; }
+    .editorial .planning-decor--mirrored img { transform:scaleX(-1); }
+    .editorial .planning-event time {
+      grid-column:2;
+      justify-self:center;
+      padding:6px 10px;
+      background:#fff;
+      color:#164a9c;
+      font:100 40px/1 'GT Alpina Condensed',Georgia,serif;
+      white-space:nowrap;
+    }
+
     .editorial .celebration { padding:104px 40px; background:#fff; }
     .editorial .celebration .section-head {
       display:none;
@@ -878,8 +865,9 @@
       background:#fff!important;
       color:#164a9c;
     }
-    .editorial .rsvp > div:first-child { position:sticky; top:36px; align-self:start; display:flex; width:100%; max-width:none; align-items:center; justify-content:center; padding-top:0; text-align:center; }
-    .editorial .rsvp h2 { margin:0; color:#164a9c; font:100 80px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.06em; }
+    .editorial .rsvp > div:first-child { position:sticky; top:36px; align-self:start; display:flex; width:100%; max-width:none; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; padding-top:0; text-align:center; }
+    .editorial .rsvp h2 { width:100%; margin:0; color:#164a9c; font:100 80px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.06em; text-align:center; }
+    .editorial .rsvp .section-ornament { display:block; width:55px; height:56px; object-fit:contain; }
     .editorial .rsvp form { width:min(100%,520px); gap:28px; }
     .editorial .rsvp .field:not(.fieldset) { gap:12px; }
     .editorial .rsvp .field label,.editorial .rsvp .field legend { color:#164a9c; font-size:20px; font-weight:400; line-height:1.35; }
@@ -901,6 +889,12 @@
     }
     .editorial .useful > div:first-child { width:min(100%,720px); max-width:none; }
     .editorial .useful h2 { margin:0 0 40px; color:#164a9c; font:100 80px/1 'GT Alpina Condensed',Georgia,serif; letter-spacing:-.06em; text-align:center; }
+    .editorial .useful .faq-heading { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:40px; }
+    .editorial .useful .faq-heading h2 { margin:0; }
+    .editorial .useful .faq-heading .ornament-slot { display:flex; width:17px; height:37.87px; align-items:center; justify-content:center; flex:none; }
+    .editorial .useful .faq-heading .ornament-slot img { width:37.87px; height:17px; object-fit:contain; }
+    .editorial .useful .faq-heading .ornament-slot:first-child img { transform:rotate(-90deg); }
+    .editorial .useful .faq-heading .ornament-slot:last-child img { transform:rotate(90deg); }
     .editorial .faq { margin:0; border-top:1px solid #e8e3de; }
     .editorial .faq details { padding:24px 0; border-bottom:1px solid #e8e3de; }
     .editorial .faq details + details { padding-top:24px; }
@@ -948,14 +942,17 @@
       .editorial .detail + .detail { padding-top:18px; }
       .editorial .detail strong,.editorial .detail span { font-size:16px; }
       .editorial .rsvp { grid-template-columns:1fr; gap:36px; padding:76px 22px; }
-      .editorial .rsvp > div:first-child { position:static; text-align:left; }
+      .editorial .rsvp > div:first-child { position:static; text-align:center; }
       .editorial .rsvp h2 { font-size:clamp(52px,13vw,68px); }
       .editorial .rsvp form { width:100%; gap:24px; }
       .editorial .rsvp .field label,.editorial .rsvp .field legend,.editorial .rsvp .choice { font-size:16px; }
       .editorial .rsvp .choice input[type="radio"] { width:20px; height:20px; }
       .editorial .rsvp form > .button-link { width:100%; }
       .editorial .useful { padding:76px 22px; }
-      .editorial .useful h2 { margin-bottom:30px; font-size:clamp(48px,12vw,62px); }
+      .editorial .useful h2 { font-size:clamp(48px,12vw,62px); }
+      .editorial .useful .faq-heading { gap:5px; margin-bottom:30px; }
+      .editorial .useful .faq-heading .ornament-slot { width:10.2px; height:23.8px; }
+      .editorial .useful .faq-heading .ornament-slot img { width:23.8px; height:10.2px; }
       .editorial .faq details { padding:20px 0; }
       .editorial .faq summary { font-size:16px; }
       .editorial footer { min-height:110px; }
@@ -968,10 +965,19 @@
     <div class="page editorial">
       <section class="hero section" id="inicio" aria-labelledby="couple-name"><div class="hero-copy"><p class="eyebrow">Nos casamos · Elche</p><h1 id="couple-name">Alicia <span><span class="conjunction">y</span> Jaume</span></h1><p class="hero-meta">Sábado, 24 de abril de 2027 <span>·</span> 12:30</p><a class="button-link" href="#celebracion">Descubrir el día ↓</a></div><img class="intro-emblem" src="assets/entrada/emblem.svg" alt=""><div class="photo-stack" role="button" tabindex="0" aria-label="Mostrar tres fotos más rápido"><img src="assets/entrada/figma-imgFrame53.jpeg" alt="Alicia y Jaume juntos en el bosque"><img src="assets/entrada/figma-imgFrame54.jpeg" alt="Alicia y Jaume de viaje"><img src="assets/entrada/figma-imgFrame55.jpeg" alt="Alicia y Jaume en la montaña"></div><a class="intro-scroll" href="#intro">Sigue bajando</a></section>
       <section class="intro section" id="intro"><img class="ornament" src="assets/entrada/figma-imgOrnamento.svg" alt=""><h2>Un día para compartir</h2><div class="intro-copy"><p>Nunca nos hemos imaginado un día lleno de protocolos, tiempos marcados o de hacer las cosas porque siempre se han hecho así. Lo que sí nos hemos imaginado muchas veces es reunir a toda nuestra gente, brindar juntos, reírnos mucho y que todos forméis parte de un día que sea una gran celebración de todo lo que compartimos.</p><p>Por eso hemos decidido hacerlo a nuestra manera: sin ceremonia, sin demasiadas formalidades y sin un guión que seguir. Lo que más ilusión nos hace es celebrar que estamos aquí, rodeados de las personas que queremos.</p><p><em>Y eso, para nosotros, ya es todo.</em></p></div><img class="ornament" src="assets/entrada/figma-imgOrnamento1.svg" alt=""></section>
-      <section class="planning section" aria-labelledby="planning-title"><h2 id="planning-title">Planning</h2><div class="planning-placeholder" aria-hidden="true"></div></section>
+      <section class="planning section" aria-labelledby="planning-title"><h2 id="planning-title">Planning</h2><div class="planning-timeline">
+        <div class="planning-event"><div class="planning-side-left"><span>Bus de ida en el MAHE Elche</span></div><time>12:00</time><div class="planning-side-right"><span class="planning-decor"><img src="assets/planning/icon-bus.svg" alt=""></span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span class="planning-decor"><img src="assets/planning/icon-hands.svg" alt=""></span></div><time>12:30</time><div class="planning-side-right"><span>Cocktail: empieza la celebración</span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span>Unas palabras, algo breve</span></div><time>14:30</time><div class="planning-side-right"><span class="planning-decor"><img src="assets/planning/icon-heart-detail.svg" alt=""></span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span class="planning-decor"><img src="assets/planning/icon-table-detail.svg" alt=""></span></div><time>15:00</time><div class="planning-side-right"><span>Todos a la mesa</span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span>La sobremesa</span></div><time>16:30</time><div class="planning-side-right"><span class="planning-decor"><img src="assets/planning/icon-sobremesa.svg" alt=""></span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span class="planning-decor"><img src="assets/planning/icon-party-detail.svg" alt=""></span></div><time>18:00</time><div class="planning-side-right"><span>Empieza la fiesta</span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span>La última y nos movemos</span></div><time>00:00</time><div class="planning-side-right"><span class="planning-decor planning-decor--mirrored"><img src="assets/planning/icon-hands.svg" alt=""></span></div></div>
+        <div class="planning-event"><div class="planning-side-left"><span class="planning-decor planning-decor--mirrored"><img src="assets/planning/icon-bus-return.svg" alt=""></span></div><time>00:30</time><div class="planning-side-right"><span>Bus de vuelta a Elche</span></div></div>
+      </div></section>
       <section class="celebration section" id="celebracion"><div class="venue-grid"><div class="photo-placeholder"><img class="venue-photo" src="assets/entrada/figma-imgFrame56.png" alt="Mesas preparadas entre los árboles de La Roscana" loading="lazy" decoding="async"></div><div class="venue-copy"><h2>La Roscana, Elche.</h2><div class="details"><div class="detail"><strong>Dirección</strong><span><a href="https://maps.google.com/?q=Carrer+Rosales%2C+03296+Matola%2C+Elche">Carrer Rosales, s/n (o 27), 03296 Matola, Elche</a></span></div><div class="detail"><strong>Autobús de ida</strong><span>12:00 en el MAHE, Elche</span></div><div class="detail"><strong>Comienzo</strong><span>12:30</span></div><div class="detail"><strong>Autobús de vuelta</strong><span>00:30 hacia Elche</span></div></div></div></div></section>
-      <section class="rsvp section" id="respuesta"><div><h2>¿Nos acompañas?</h2></div><form class="form-grid rsvp-form"><div class="field"><label for="e-names">Nombre</label><input id="e-names" name="names" autocomplete="name" placeholder="Nombre de la persona" required></div><fieldset class="field fieldset"><legend>¿Vienes con acompañante?</legend><div class="choice-row"><label class="choice"><input type="radio" name="plus_one" value="no" checked> No</label><label class="choice"><input type="radio" name="plus_one" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Vienes con niños?</legend><div class="choice-row"><label class="choice"><input type="radio" name="children" value="no" checked> No</label><label class="choice"><input type="radio" name="children" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Utilizarás el bus para ir?</legend><div class="choice-row"><label class="choice"><input type="radio" name="bus" value="no" checked> No</label><label class="choice"><input type="radio" name="bus" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Qué menú quieres?</legend><div class="choice-row"><label class="choice"><input type="radio" name="menu" value="convencional" checked> Convencional</label><label class="choice"><input type="radio" name="menu" value="vegano"> Vegano</label></div></fieldset><div class="field"><label for="e-allergies">¿Alguna intolerancia?</label><textarea id="e-allergies" name="allergies" placeholder="Para ti o la gente que te acompaña"></textarea></div><button class="button-link" type="submit">Enviar</button><p class="form-note" aria-live="polite"></p></form></section>
-      <section class="useful section" id="util"><div><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Cómo llego a La Roscana?</summary><p>Las indicaciones exactas se añadirán próximamente.</p></details><details><summary>¿Dónde puedo alojarme?</summary><p>Añadiremos recomendaciones de alojamiento si las tenemos disponibles.</p></details><details><summary>¿Hasta cuándo puedo confirmar?</summary><p>La fecha propuesta es el 15 de marzo de 2027; está pendiente de confirmar.</p></details><details><summary>¿Y el regalo?</summary><p>Lo que más nos apetece es compartir el día con vosotros.</p></details></div></div></section>
+      <section class="rsvp section" id="respuesta"><div><h2>¿Nos acompañas?</h2><img class="section-ornament" src="assets/entrada/ornamento-rsvp.svg" alt=""></div><form class="form-grid rsvp-form"><div class="field"><label for="e-names">Nombre</label><input id="e-names" name="names" autocomplete="name" placeholder="Nombre de la persona" required></div><fieldset class="field fieldset"><legend>¿Vienes con acompañante?</legend><div class="choice-row"><label class="choice"><input type="radio" name="plus_one" value="no" checked> No</label><label class="choice"><input type="radio" name="plus_one" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Vienes con niños?</legend><div class="choice-row"><label class="choice"><input type="radio" name="children" value="no" checked> No</label><label class="choice"><input type="radio" name="children" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Utilizarás el bus para ir?</legend><div class="choice-row"><label class="choice"><input type="radio" name="bus" value="no" checked> No</label><label class="choice"><input type="radio" name="bus" value="sí"> Sí</label></div></fieldset><fieldset class="field fieldset"><legend>¿Qué menú quieres?</legend><div class="choice-row"><label class="choice"><input type="radio" name="menu" value="convencional" checked> Convencional</label><label class="choice"><input type="radio" name="menu" value="vegano"> Vegano</label></div></fieldset><div class="field"><label for="e-allergies">¿Alguna intolerancia?</label><textarea id="e-allergies" name="allergies" placeholder="Para ti o la gente que te acompaña"></textarea></div><button class="button-link" type="submit">Enviar</button><p class="form-note" aria-live="polite"></p></form></section>
+      <section class="useful section" id="util"><div><div class="faq-heading"><span class="ornament-slot"><img src="assets/entrada/figma-ornament-faq-left.svg" alt=""></span><h2>Preguntas frecuentes</h2><span class="ornament-slot"><img src="assets/entrada/figma-ornament-faq-left.svg" alt=""></span></div><div class="faq"><details><summary>¿Cómo llego a La Roscana?</summary><p>Las indicaciones exactas se añadirán próximamente.</p></details><details><summary>¿Dónde puedo alojarme?</summary><p>Añadiremos recomendaciones de alojamiento si las tenemos disponibles.</p></details><details><summary>¿Hasta cuándo puedo confirmar?</summary><p>La fecha propuesta es el 15 de marzo de 2027; está pendiente de confirmar.</p></details><details><summary>¿Y el regalo?</summary><p>Lo que más nos apetece es compartir el día con vosotros.</p></details></div></div></section>
       <footer><span>24.04.27</span><img class="footer-flower" src="assets/entrada/figma-footer-flower.svg" alt=""><span class="footer-wordmark">Ali <i>y</i> Jau</span></footer>
     </div>
   </template>
